@@ -342,23 +342,24 @@ with tab_recommend:
     st.pydeck_chart(deck_map, use_container_width=True)
 
     # Export CSV button + What-If Network Impact Simulator
-    col_dl, _ = st.columns([3, 7])
-    with col_dl:
-        st.download_button(
-            label=":material/download: Tải Top tuyến gợi ý (CSV)",
-            data=cand_df.to_csv(index=False).encode("utf-8-sig"),
-            file_name=f"du_doan_tuyen_moi_{selected_vn_id}.csv",
-            mime="text/csv",
-            use_container_width=True,
-        )
+    if not port_cands.empty:
+        selected_vn_name = str(selected_port_info.get("name", selected_port_id))
+        col_dl, _ = st.columns([3, 7])
+        with col_dl:
+            st.download_button(
+                label=":material/download: Tải Top tuyến gợi ý (CSV)",
+                data=port_cands.to_csv(index=False).encode("utf-8-sig"),
+                file_name=f"du_doan_tuyen_moi_{selected_port_id}.csv",
+                mime="text/csv",
+                use_container_width=True,
+            )
 
-    if len(cand_df) > 0:
         st.markdown("---")
         st.subheader("3. Mô phỏng What-If: Tác động khi Mở tuyến Hàng hải Mới")
         st.caption("Chọn một tuyến AI gợi ý để mô phỏng mức cải thiện độ đo kết nối của cảng Việt Nam nếu mở tuyến trực tiếp:")
 
-        sim_options = cand_df.apply(
-            lambda r: f"#{int(r['rank'])} {selected_vn_name} → {r['candidate_name']} ({r['candidate_country']}) — Điểm {float(r['score']):.4f}",
+        sim_options = port_cands.apply(
+            lambda r: f"#{int(r.get('rank', 0))} {selected_vn_name} → {r.get('candidate_name', r['candidate_node_id'])} ({r.get('candidate_country', '')}) — Điểm {float(r.get('score', 0.0)):.4f}",
             axis=1,
         ).tolist()
         sim_choice_idx = st.selectbox(
@@ -367,18 +368,17 @@ with tab_recommend:
             format_func=lambda i: sim_options[i],
             key="what_if_route_select",
         )
-        sim_row = cand_df.iloc[sim_choice_idx]
+        sim_row = port_cands.iloc[sim_choice_idx]
         cand_id = str(sim_row["candidate_node_id"])
-        dist_km = float(sim_row.get("dist_km", 0.0) or 0.0)
+        dist_km = float(sim_row.get("searoute_distance_km", 0.0) or 0.0)
 
-        curr_deg = int(U.degree(selected_vn_id)) if selected_vn_id in U else 0
+        curr_deg = int(U.degree(selected_port_id)) if selected_port_id in U else 0
         cand_deg = int(U.degree(cand_id)) if cand_id in U else 1
-        src_pr = float(node_lookup.get(selected_vn_id, {}).get("pagerank", 0.0) or 0.0)
+        src_pr = float(node_lookup.get(selected_port_id, {}).get("pagerank", 0.0) or 0.0)
         cand_pr = float(node_lookup.get(cand_id, {}).get("pagerank", 0.0) or 0.0)
 
-        import networkx as nx
         try:
-            curr_hops = nx.shortest_path_length(U, selected_vn_id, cand_id)
+            curr_hops = nx.shortest_path_length(U, selected_port_id, cand_id)
         except Exception:
             curr_hops = 2
 
