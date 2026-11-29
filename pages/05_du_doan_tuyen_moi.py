@@ -179,18 +179,34 @@ with tab_recommend:
     # Filter recommendations for selected port
     port_cands = link_top[link_top["vn_node_id"] == selected_port_id].copy()
 
-    # Filter by continent if selected
+    # Filter by continent if selected (handling Asia & Pacific + coordinate fallback for NaN)
+    def _infer_vn_continent(cid: str) -> str:
+        meta = node_lookup.get(cid, {})
+        raw_c = str(meta.get("continent", "") or "").strip()
+        lat = float(meta.get("lat", 0.0) or 0.0)
+        lon = float(meta.get("lon", 0.0) or 0.0)
+        if raw_c == "Europe":
+            return "Châu Âu"
+        if raw_c in ("North America", "South America"):
+            return "Châu Mỹ"
+        if raw_c == "Africa":
+            return "Châu Phi"
+        if raw_c == "Asia & Pacific":
+            return "Châu Đại Dương" if (lat < -10.0 and lon > 110.0) else "Châu Á"
+        # Coordinate fallback when continent is NaN
+        if lon < -30.0:
+            return "Châu Mỹ"
+        if 35.0 <= lat <= 72.0 and -25.0 <= lon <= 45.0:
+            return "Châu Âu"
+        if -36.0 <= lat < 35.0 and -20.0 <= lon <= 52.0:
+            return "Châu Phi"
+        if lat < -10.0 and lon >= 110.0:
+            return "Châu Đại Dương"
+        return "Châu Á"
+
     if continent_filter and not port_cands.empty:
-        continent_map = {
-            "Châu Á": "Asia",
-            "Châu Âu": "Europe",
-            "Châu Mỹ": "North America",
-            "Châu Đại Dương": "Oceania",
-            "Châu Phi": "Africa",
-        }
-        selected_cont_codes = [continent_map[c] for c in continent_filter if c in continent_map]
-        cand_conts = port_cands["candidate_node_id"].map(lambda cid: node_lookup.get(cid, {}).get("continent", ""))
-        port_cands = port_cands[cand_conts.isin(selected_cont_codes)]
+        cand_conts = port_cands["candidate_node_id"].map(lambda cid: _infer_vn_continent(str(cid)))
+        port_cands = port_cands[cand_conts.isin(continent_filter)]
 
     # Enrich candidates with mutual hub partners using nx.common_neighbors
     enriched_rows: List[Dict[str, Any]] = []
