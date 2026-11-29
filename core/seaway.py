@@ -63,6 +63,31 @@ def great_circle_fallback(
     return points
 
 
+def smooth_sea_path(coords: List[List[float]], iterations: int = 2) -> List[List[float]]:
+    """Smooths angular searoute grid turns via Chaikin corner-cutting while anchoring endpoints."""
+    if not coords or len(coords) < 3:
+        return coords
+    pts = [[float(p[0]), float(p[1])] for p in coords]
+    for _ in range(iterations):
+        if len(pts) < 3:
+            break
+        new_pts = [pts[0]]
+        for i in range(len(pts) - 1):
+            p0, p1 = pts[i], pts[i + 1]
+            if abs(p1[0] - p0[0]) > 180:
+                new_pts.append(p1)
+                continue
+            q = [0.75 * p0[0] + 0.25 * p1[0], 0.75 * p0[1] + 0.25 * p1[1]]
+            r = [0.25 * p0[0] + 0.75 * p1[0], 0.25 * p0[1] + 0.75 * p1[1]]
+            if i > 0:
+                new_pts.append(q)
+            if i < len(pts) - 2:
+                new_pts.append(r)
+        new_pts.append(pts[-1])
+        pts = new_pts
+    return [[round(p[0], 4), round(p[1], 4)] for p in pts]
+
+
 # In-memory session cache for searoute calls
 _SEAROUTE_MEMO_CACHE: Dict[Tuple[float, float, float, float], Dict[str, Any]] = {}
 

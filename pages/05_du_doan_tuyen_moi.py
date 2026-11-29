@@ -49,7 +49,7 @@ from core.theme import (
 from components.hud import render_hud
 from components.layers import ports_layer, vn_stars_layer
 from components.deck_map import render_deck, VIEW_SEA, VIEW_VIETNAM
-from core.seaway import safe_searoute
+from core.seaway import safe_searoute, smooth_sea_path
 
 apply_theme()
 
@@ -241,8 +241,9 @@ with tab_recommend:
                 "dst_lat": cand_lat,
                 "candidate_name": row.get("candidate_name", cand_meta.get("name", cand_id)),
                 "candidate_country": row.get("candidate_country", ""),
-                "score": score_val,
+                "score": f"{score_val:.4f}",
                 "dist_km": dist_val,
+                "dist_str": f"{dist_val:,.0f}" if dist_val > 0 else "N/A",
                 "rank": rank_val,
             })
 
@@ -294,7 +295,7 @@ with tab_recommend:
     if coords_for_map:
         for item in coords_for_map:
             sr_res = safe_searoute([item["src_lon"], item["src_lat"]], [item["dst_lon"], item["dst_lat"]])
-            item["path"] = sr_res["path"]
+            item["path"] = smooth_sea_path(sr_res["path"], iterations=2)
 
         cands_df = pd.DataFrame(coords_for_map)
 
@@ -307,6 +308,8 @@ with tab_recommend:
                 get_color=[0, 210, 255, 235],
                 get_width=3.5,
                 width_min_pixels=2.5,
+                joint_rounded=True,
+                cap_rounded=True,
                 pickable=True,
                 auto_highlight=True,
             )
@@ -360,7 +363,7 @@ with tab_recommend:
             "html": "<b>Tuyến:</b> {candidate_name} ({candidate_country})<br/>"
                     "<b>Hạng gợi ý:</b> #{rank}<br/>"
                     "<b>Điểm số liên kết:</b> {score}<br/>"
-                    "<b>Khoảng cách:</b> {dist_km:,.0f} km",
+                    "<b>Khoảng cách:</b> {dist_str} km",
             "style": {"backgroundColor": "#0F172A", "color": "#FFFFFF", "fontSize": "12px", "borderRadius": "4px"},
         },
     )
