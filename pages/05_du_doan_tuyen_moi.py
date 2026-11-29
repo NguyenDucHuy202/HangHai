@@ -49,6 +49,7 @@ from core.theme import (
 from components.hud import render_hud
 from components.layers import ports_layer, vn_stars_layer
 from components.deck_map import render_deck, VIEW_SEA, VIEW_VIETNAM
+from core.seaway import safe_searoute
 
 apply_theme()
 
@@ -254,7 +255,12 @@ with tab_recommend:
         st.info("Không tìm thấy tuyến đề xuất phù hợp với bộ lọc khu vực đã chọn.")
 
     # Interactive Pydeck Map
-    st.markdown("#### :material/map: Bản đồ Không gian Trực quan hoá Cung đề xuất (Amber Arcs)")
+    st.markdown("#### :material/map: Bản đồ Không gian Trực quan hoá Tuyến Đề xuất (Đường biển thực tế & Cung nối)")
+    col_m1, col_m2, _ = st.columns([3, 3, 4])
+    with col_m1:
+        show_sea_paths = st.checkbox("Đường đi thực tế trên biển (Searoute)", value=True, key="lp_show_seapaths")
+    with col_m2:
+        show_3d_arcs = st.checkbox("Cung nối 3D (Great-Circle Arcs)", value=True, key="lp_show_arcs")
 
     # Build layers
     map_layers: List[pdk.Layer] = [
@@ -284,9 +290,45 @@ with tab_recommend:
     )
     map_layers.append(selected_dot_layer)
 
-    # Candidate Target Ports ScatterplotLayer
+    # Candidate Target Ports ScatterplotLayer + Searoute PathLayer + ArcLayer
     if coords_for_map:
+        for item in coords_for_map:
+            sr_res = safe_searoute([item["src_lon"], item["src_lat"]], [item["dst_lon"], item["dst_lat"]])
+            item["path"] = sr_res["path"]
+
         cands_df = pd.DataFrame(coords_for_map)
+
+        if show_sea_paths:
+            sea_path_layer = pdk.Layer(
+                "PathLayer",
+                id="suggested_searoute_paths",
+                data=cands_df,
+                get_path="path",
+                get_color=[0, 210, 255, 235],
+                get_width=3.5,
+                width_min_pixels=2.5,
+                pickable=True,
+                auto_highlight=True,
+            )
+            map_layers.append(sea_path_layer)
+
+        if show_3d_arcs:
+            arcs_layer = pdk.Layer(
+                "ArcLayer",
+                id="suggested_arcs_amber",
+                data=cands_df,
+                get_source_position=["src_lon", "src_lat"],
+                get_target_position=["dst_lon", "dst_lat"],
+                get_source_color=RGB_VN_RED + [170],
+                get_target_color=RGB_AMBER + [170],
+                get_width=2.5,
+                width_min_pixels=1.5,
+                great_circle=True,
+                pickable=True,
+                auto_highlight=True,
+            )
+            map_layers.append(arcs_layer)
+
         cand_points_layer = pdk.Layer(
             "ScatterplotLayer",
             id="candidate_targets",
@@ -301,23 +343,6 @@ with tab_recommend:
             pickable=True,
         )
         map_layers.append(cand_points_layer)
-
-        # Suggested Arcs Layer
-        arcs_layer = pdk.Layer(
-            "ArcLayer",
-            id="suggested_arcs_amber",
-            data=cands_df,
-            get_source_position=["src_lon", "src_lat"],
-            get_target_position=["dst_lon", "dst_lat"],
-            get_source_color=RGB_VN_RED + [230],
-            get_target_color=RGB_AMBER + [220],
-            get_width=3.5,
-            width_min_pixels=2.5,
-            great_circle=True,
-            pickable=True,
-            auto_highlight=True,
-        )
-        map_layers.append(arcs_layer)
 
     # Camera centered on Vietnam
     view_state = pdk.ViewState(
