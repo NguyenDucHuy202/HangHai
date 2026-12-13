@@ -19,7 +19,7 @@ import numpy as np
 import pydeck as pdk
 import plotly.graph_objects as go
 
-from core.data import load_nodes, load_edges, load_daily_vn, get_port_by_id
+from core.data import load_nodes, load_edges, load_daily_vn, get_port_by_id, get_undirected_graph
 from core.theme import (
     apply_theme,
     format_nautical_coords,
@@ -134,6 +134,7 @@ with col_dossier:
         {"Chỉ tiêu": "Phân loại", "Giá trị": "Cảng biển Việt Nam 🇻🇳" if port_data.get("is_vn") else "Cảng biển Quốc tế 🌐"},
         {"Chỉ tiêu": "Phân cụm cộng đồng (Leiden)", "Giá trị": f"Cộng đồng #{comm_id}"},
         {"Chỉ tiêu": "Cấp độ lõi (k-Core)", "Giá trị": f"Tầng k={port_data.get('core_number', 'N/A')}"},
+        {"Chỉ tiêu": "HITS Hub / Authority", "Giá trị": f"{float(port_data.get('hits_hub', 0.0)):.5f} / {float(port_data.get('hits_authority', 0.0)):.5f}"},
         {"Chỉ tiêu": "Quy mô hiệu quả (Burt Effective Size)", "Giá trị": eff_str},
     ])
     st.dataframe(info_df, use_container_width=True, hide_index=True)
@@ -591,6 +592,8 @@ if comp_data:
     with c_cmp1:
         comp_metrics = [
             ("PageRank", f"{float(port_data.get('pagerank', 0)):.5f}", f"{float(comp_data.get('pagerank', 0)):.5f}"),
+            ("HITS Hub", f"{float(port_data.get('hits_hub', 0)):.5f}", f"{float(comp_data.get('hits_hub', 0)):.5f}"),
+            ("HITS Authority", f"{float(port_data.get('hits_authority', 0)):.5f}", f"{float(comp_data.get('hits_authority', 0)):.5f}"),
             ("Betweenness", f"{float(port_data.get('betweenness', 0)):.5f}", f"{float(comp_data.get('betweenness', 0)):.5f}"),
             ("Closeness", f"{float(port_data.get('closeness_time', 0)):.4f}", f"{float(comp_data.get('closeness_time', 0)):.4f}"),
             ("Degree (Tổng bậc)", f"{int(port_data.get('degree', 0)):,}", f"{int(comp_data.get('degree', 0)):,}"),

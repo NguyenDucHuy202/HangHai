@@ -52,7 +52,14 @@ def compute_centralities(G: nx.DiGraph) -> pd.DataFrame:
     try:
         pagerank = nx.pagerank(G, alpha=0.85, weight="weight", max_iter=200, tol=1e-6)
     except Exception:
-        pagerank = {node: 1.0 / n for node in nodes}
+        pagerank = {node: 1.0 / n for node in nodes} if n > 0 else {}
+
+    # HITS (Hub & Authority on directed weighted graph)
+    try:
+        hits_hub, hits_authority = nx.hits(G, max_iter=500, tol=1e-6, normalized=True)
+    except Exception:
+        hits_hub = {node: 1.0 / n for node in nodes} if n > 0 else {}
+        hits_authority = {node: 1.0 / n for node in nodes} if n > 0 else {}
 
     # Transit Betweenness Centrality (exact via igraph C-engine, fallback to NetworkX)
     betweenness = {node: 0.0 for node in nodes}
@@ -106,6 +113,8 @@ def compute_centralities(G: nx.DiGraph) -> pd.DataFrame:
             "in_strength": round(float(in_strength.get(node, 0.0)), 4),
             "out_strength": round(float(out_strength.get(node, 0.0)), 4),
             "pagerank": float(pagerank.get(node, 0.0)),
+            "hits_hub": float(hits_hub.get(node, 0.0)),
+            "hits_authority": float(hits_authority.get(node, 0.0)),
             "betweenness": float(betweenness.get(node, 0.0)),
             "closeness_time": round(float(closeness.get(node, 0.0)), 4),
             "eigenvector": round(float(eigenvector.get(node, 0.0)), 4),

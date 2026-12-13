@@ -148,6 +148,8 @@ with st.sidebar:
     st.markdown("#### 2. Kích thước & Màu sắc Cảng")
     size_metric_map = {
         "PageRank (Mức độ uy tín)": "pagerank",
+        "HITS Hub (Điểm phát luồng)": "hits_hub",
+        "HITS Authority (Điểm hội tụ)": "hits_authority",
         "Betweenness (Độ trung gian)": "betweenness",
         "Degree (Tổng bậc kết nối)": "degree",
         "Closeness (Tốc độ tiếp cận)": "closeness_time",
@@ -259,7 +261,7 @@ with tab_map:
     st.markdown("### :material/trophy: Bảng xếp hạng Top 20 Cảng biển Toàn cầu")
     st.caption("Cảng biển Việt Nam được tô sáng nổi bật màu đỏ. Bạn có thể chọn cảng để xem hồ sơ phân tích chi tiết.")
 
-    top_cols = ["node_id", "name", "country", "iso3", "pagerank", "betweenness", "degree", "core_number", "is_vn"]
+    top_cols = ["node_id", "name", "country", "iso3", "pagerank", "hits_hub", "hits_authority", "betweenness", "degree", "core_number", "is_vn"]
     avail_cols = [c for c in top_cols if c in nodes_df.columns]
     top20 = nodes_df[avail_cols].sort_values(by="pagerank", ascending=False).head(20).copy().reset_index(drop=True)
     top20.insert(0, "rank", range(1, len(top20) + 1))
@@ -272,6 +274,8 @@ with tab_map:
         "country": "Quốc gia",
         "iso3": "ISO3",
         "pagerank": "PageRank",
+        "hits_hub": "HITS Hub",
+        "hits_authority": "HITS Auth",
         "betweenness": "Betweenness",
         "degree": "Bậc kết nối",
         "core_number": "k-Core",
@@ -286,6 +290,8 @@ with tab_map:
 
     styled_df = display_df.style.apply(highlight_vn_rows, axis=1).format({
         "PageRank": "{:.5f}",
+        "HITS Hub": "{:.5f}",
+        "HITS Auth": "{:.5f}",
         "Betweenness": "{:.5f}",
         "Bậc kết nối": "{:,}",
     })
@@ -362,6 +368,10 @@ with st.expander(":material/lightbulb: Kiến thức SNA: Cấu trúc Tô-pô & 
     **5. Độ trung gian Betweenness Centrality:**
     $$C_B(v) = \\sum_{s \\neq v \\neq t} \\frac{\\sigma_{st}(v)}{\\sigma_{st}}$$
     Đo lường tần suất một cảng nằm trên đường đi ngắn nhất giữa tất cả các cặp cảng khác trong mạng lưới toàn cầu, phản ánh vai trò "người gác cổng" (gatekeeper) của các eo biển và cảng trung chuyển chiến lược.
+
+    **6. Thuật toán HITS (Hub & Authority):**
+    $$a(u) = \\sum_{v \\in In(u)} w_{vu} \\cdot h(v), \\quad h(u) = \\sum_{v \\in Out(u)} w_{uv} \\cdot a(v)$$
+    Trên đồ thị có hướng, mỗi cảng có hai vai trò tương hỗ: **Hub** (cảng phát luồng hàng tốt tới nhiều cảng đích uy tín) và **Authority** (cảng hội tụ nguồn hàng lớn từ nhiều Hub quan trọng).
     """)
 
 st.caption("Nguồn dữ liệu: IMF PortWatch, UNCTADstat, Global Fishing Watch, OpenSeaMap.")

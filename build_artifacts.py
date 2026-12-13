@@ -395,6 +395,8 @@ def main() -> None:
             "in_strength": float(c.get("in_strength", 0.0)),
             "out_strength": float(c.get("out_strength", 0.0)),
             "pagerank": float(c.get("pagerank", 0.0)),
+            "hits_hub": float(c.get("hits_hub", 0.0)),
+            "hits_authority": float(c.get("hits_authority", 0.0)),
             "betweenness": float(c.get("betweenness", 0.0)),
             "closeness_time": float(c.get("closeness_time", 0.0)),
             "eigenvector": float(c.get("eigenvector", 0.0)),
