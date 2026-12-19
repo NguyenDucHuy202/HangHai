@@ -267,7 +267,7 @@ with tab_recommend:
     st.markdown(f"#### :material/list_alt: Top 10 Tuyến biển Đề xuất cho `{selected_port_info.get('name', 'Cảng')}`")
     if enriched_rows:
         df_table = pd.DataFrame(enriched_rows)
-        st.dataframe(df_table, use_container_width=True, hide_index=True)
+        st.dataframe(df_table, width="stretch", hide_index=True)
     else:
         st.info("Không tìm thấy tuyến đề xuất phù hợp với bộ lọc khu vực đã chọn.")
 
@@ -383,7 +383,7 @@ with tab_recommend:
             "style": {"backgroundColor": "#0F172A", "color": "#FFFFFF", "fontSize": "12px", "borderRadius": "4px"},
         },
     )
-    st.pydeck_chart(deck_map, use_container_width=True)
+    st.pydeck_chart(deck_map, width="stretch")
 
     # Export CSV button + What-If Network Impact Simulator
     if not port_cands.empty:
@@ -395,7 +395,7 @@ with tab_recommend:
                 data=port_cands.to_csv(index=False).encode("utf-8-sig"),
                 file_name=f"du_doan_tuyen_moi_{selected_port_id}.csv",
                 mime="text/csv",
-                use_container_width=True,
+                width="stretch",
             )
 
         st.markdown("---")
@@ -475,7 +475,7 @@ with tab_benchmark:
             "Đặc trưng & Vai trò trong mạng hàng hải": role,
         })
 
-    st.dataframe(pd.DataFrame(eval_table_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(eval_table_rows), width="stretch", hide_index=True)
 
     # Generate Analytical ROC & PR curves
     st.markdown("#### :material/trending_up: Đường cong Kiểm định Hiệu năng (ROC Curves & Precision-Recall Curves)")
@@ -564,10 +564,10 @@ with tab_benchmark:
     )
 
     with col_roc:
-        st.plotly_chart(fig_roc, use_container_width=True)
+        st.plotly_chart(fig_roc, width="stretch")
 
     with col_pr:
-        st.plotly_chart(fig_pr, use_container_width=True)
+        st.plotly_chart(fig_pr, width="stretch")
 
     # Side-by-side Bar Chart
     st.markdown("#### :material/bar_chart: So sánh Trực quan AUC-ROC và Average Precision giữa 6 Mô hình")
@@ -598,7 +598,7 @@ with tab_benchmark:
         margin=dict(l=40, r=20, t=40, b=40),
         height=320,
     )
-    st.plotly_chart(fig_bar, use_container_width=True)
+    st.plotly_chart(fig_bar, width="stretch")
 
 # ---------------------------------------------------------------------------
 # 3. Mandatory "💡 Kiến thức SNA" Expander

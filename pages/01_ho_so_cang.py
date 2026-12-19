@@ -137,7 +137,7 @@ with col_dossier:
         {"Chỉ tiêu": "HITS Hub / Authority", "Giá trị": f"{float(port_data.get('hits_hub', 0.0)):.5f} / {float(port_data.get('hits_authority', 0.0)):.5f}"},
         {"Chỉ tiêu": "Quy mô hiệu quả (Burt Effective Size)", "Giá trị": eff_str},
     ])
-    st.dataframe(info_df, use_container_width=True, hide_index=True)
+    st.dataframe(info_df, width="stretch", hide_index=True)
 
 with col_radar:
     st.subheader(":material/radar: Đánh giá Đa chiều (Percentile Radar)")
@@ -249,7 +249,7 @@ with col_radar:
         margin=dict(l=35, r=35, t=35, b=35),
         height=380,
     )
-    st.plotly_chart(fig_radar, use_container_width=True)
+    st.plotly_chart(fig_radar, width="stretch")
 
 st.markdown("---")
 
@@ -412,7 +412,7 @@ ego_view = pdk.ViewState(
     bearing=0,
 )
 ego_deck = render_deck(ego_layers, view_state=ego_view, height=520)
-st.pydeck_chart(ego_deck, use_container_width=True)
+st.pydeck_chart(ego_deck, width="stretch")
 
 # 6. Neighboring Ports Table & PortWatch Chart
 col_table, col_ts = st.columns([5, 5])
@@ -459,7 +459,7 @@ with col_table:
                 "Ngày đi": "{:.1f}",
                 "Khoảng cách (km)": "{:,.0f}",
             }),
-            use_container_width=True,
+            width="stretch",
             height=360,
         )
     else:
@@ -538,7 +538,7 @@ with col_ts:
             margin=dict(l=35, r=15, t=30, b=30),
             height=360,
         )
-        st.plotly_chart(fig_pw, use_container_width=True)
+        st.plotly_chart(fig_pw, width="stretch")
 
     else:
         # For International ports: Top 10 partner countries by connection weight
@@ -564,7 +564,7 @@ with col_ts:
                 margin=dict(l=40, r=20, t=20, b=30),
                 height=360,
             )
-            st.plotly_chart(fig_p, use_container_width=True)
+            st.plotly_chart(fig_p, width="stretch")
         else:
             st.info("Chưa có dữ liệu đối tác cho cảng này.")
 
@@ -604,7 +604,7 @@ if comp_data:
             comp_metrics,
             columns=["Chỉ số SNA", f"Cảng A: {port_data.get('name', selected_port_id)}", f"Cảng B: {comp_data.get('name', compare_port_id)}"],
         )
-        st.dataframe(comp_table, use_container_width=True, hide_index=True)
+        st.dataframe(comp_table, width="stretch", hide_index=True)
 
         # Common neighbors & direct connection check
         u_graph = get_undirected_graph()
@@ -662,7 +662,7 @@ if comp_data:
             margin=dict(l=40, r=40, t=40, b=20),
             height=340,
         )
-        st.plotly_chart(fig_cmp, use_container_width=True)
+        st.plotly_chart(fig_cmp, width="stretch")
 
 # 7. Mandatory SNA Knowledge Expander
 with st.expander(":material/lightbulb: Kiến thức SNA: Lỗ hổng Cấu trúc (Structural Holes) & Chỉ số Ràng buộc Burt"):

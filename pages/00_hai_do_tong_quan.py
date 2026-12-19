@@ -255,7 +255,7 @@ with tab_map:
     view_state = view_states.get(camera_choice, view_states["Toàn cầu"])
 
     deck = render_deck(active_layers, view_state=view_state, map_style=selected_map_style, height=640)
-    st.pydeck_chart(deck, use_container_width=True)
+    st.pydeck_chart(deck, width="stretch")
 
     # Top 20 Global Ports Ranking Table with interactive navigation
     st.markdown("### :material/trophy: Bảng xếp hạng Top 20 Cảng biển Toàn cầu")
@@ -299,7 +299,7 @@ with tab_map:
     # Interactive single-row selection
     event = st.dataframe(
         styled_df,
-        use_container_width=True,
+        width="stretch",
         selection_mode="single-row",
         on_select="rerun",
         hide_index=True,
@@ -328,7 +328,7 @@ with tab_map:
     with c_nav2:
         st.write("")
         st.write("")
-        if st.button(":material/open_in_new: Mở Hồ sơ cảng biển", type="primary", use_container_width=True):
+        if st.button(":material/open_in_new: Mở Hồ sơ cảng biển", type="primary", width="stretch"):
             st.query_params["port"] = chosen_port_id
             st.switch_page("pages/01_ho_so_cang.py")
         csv_top20 = display_df.to_csv(index=False).encode("utf-8-sig")
@@ -337,7 +337,7 @@ with tab_map:
             data=csv_top20,
             file_name="top20_cang_bien_toan_cau.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
         )
 
 with tab_trips:

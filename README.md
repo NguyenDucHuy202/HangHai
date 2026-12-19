@@ -206,3 +206,17 @@ Dữ liệu và thuật toán trong dự án được xây dựng dựa trên c�
 
 ---
 *Đồ án Phân tích Mạng Xã hội (SNA) — Hoàn thành tháng 11/2026.*
+
+## 7. Mở rộng: Mạng hai phía Tàu – Cảng (8.186 node)
+
+Đáp ứng yêu cầu quy mô 5.000–10.000 node: từ 138.340 lượt ghé cảng (GFW, 19/05–15/11/2026) dựng mạng hai phía
+**5.627 tàu + 2.559 cảng = 8.186 node, 63.612 cạnh** (trọng số = số lượt ghé; lọc tàu ≥ 2 lượt ghé).
+
+| Trang | Nội dung |
+|---|---|
+| 10 · Mạng hai phía tàu – cảng | 10 độ đo (degree, strength, PageRank, eigenvector, closeness, harmonic, betweenness, k-core, HITS, clustering hai phía), đường đi ngắn nhất, phân phối độ dài đường đi, small-world, thành phần liên thông, điểm khớp, cầu, độ bền, 4 thuật toán cộng đồng (Louvain, Leiden, LPA, Infomap), ego-network |
+| 11 · Lan truyền ảnh hưởng | Mô hình IC & LT (Weighted Cascade) mô phỏng trực tiếp; so sánh chiến lược chọn seed (bậc, PageRank, betweenness, ngẫu nhiên, CELF greedy) |
+| 12 · Gợi ý cảng cho tàu | Popularity, ItemCF, UserCF, L3 chuẩn hoá, kết hợp; đánh giá P@k, Recall@k, HitRate@k, NDCG@10; cảng tương tự |
+
+Tái tạo dữ liệu: chạy `hanghai_bipartite_kaggle.ipynb` → `hanghai_sna_full_kaggle.ipynb` trên Kaggle, rồi
+`python tools/build_bip_artifacts.py <bip_out> <sna_out>`. File Gephi: `gephi_bipartite_full.gexf`, `gephi_port_projection_backbone.gexf`.

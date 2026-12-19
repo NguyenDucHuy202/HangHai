@@ -296,7 +296,7 @@ with tab_map:
         ]
         deck_left_layers.extend(chokepoints_layer())
         deck_left = render_deck(deck_left_layers, view_state=VIEW_GLOBAL, height=480)
-        st.pydeck_chart(deck_left, use_container_width=True)
+        st.pydeck_chart(deck_left, width="stretch")
 
     with col_right:
         st.markdown(f"**:material/error: Trạng thái Sau sự cố ({active_scenario_title})**")
@@ -336,7 +336,7 @@ with tab_map:
         ]
         deck_right_layers.extend(chokepoints_layer())
         deck_right = render_deck(deck_right_layers, view_state=VIEW_GLOBAL, height=480)
-        st.pydeck_chart(deck_right, use_container_width=True)
+        st.pydeck_chart(deck_right, width="stretch")
 
 # ---------------------------------------------------------------------------
 # TAB 2: REAL-TIME DEGRADATION CURVES (PERCOLATION)
@@ -401,7 +401,7 @@ with tab_curves:
         xaxis=dict(showgrid=True, gridcolor="#E2E8F0"),
         yaxis=dict(showgrid=True, gridcolor="#E2E8F0"),
     )
-    st.plotly_chart(fig_curves, use_container_width=True)
+    st.plotly_chart(fig_curves, width="stretch")
 
     st.info(
         "💡 **Quy luật Thấm qua (Percolation):** Đồ thị Scale-free chống chịu cực tốt trước **Hỏng hóc ngẫu nhiên (Random)** "
@@ -441,7 +441,7 @@ with tab_vn:
 
         st.dataframe(
             vn_table[["Cảng xuất phát", "Cảng đích", "Trọng số lưu lượng", "Hải trình chuẩn (ngày)", "Khoảng cách (km)", "Trạng thái"]],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:
@@ -568,7 +568,7 @@ with tab_spillover:
         else:
             spill_deck = render_deck([spill_layer, vn_stars_layer(nodes_df)], view_state=VIEW_GLOBAL, height=460)
 
-        st.pydeck_chart(spill_deck, use_container_width=True)
+        st.pydeck_chart(spill_deck, width="stretch")
 
         # Tables: Top Global & Top Vietnam
         col_t1, col_t2 = st.columns(2)
@@ -577,7 +577,7 @@ with tab_spillover:
             top10_global = sub_spill.sort_values(by=day_col, ascending=False).head(10)[["name", "country", day_col]].copy()
             top10_global.columns = ["Tên cảng", "Quốc gia", "Chỉ số lan truyền"]
             top10_global["Chỉ số lan truyền"] = top10_global["Chỉ số lan truyền"].apply(lambda v: f"{v:,.0f}")
-            st.dataframe(top10_global, use_container_width=True, hide_index=True)
+            st.dataframe(top10_global, width="stretch", hide_index=True)
 
         with col_t2:
             st.markdown(f"**Tác động lan truyền tới các Cảng Việt Nam ({n_days} ngày):**")
@@ -585,7 +585,7 @@ with tab_spillover:
             if not top_vn_spill.empty:
                 top_vn_spill.columns = ["Cảng Việt Nam", "Chỉ số lan truyền"]
                 top_vn_spill["Chỉ số lan truyền"] = top_vn_spill["Chỉ số lan truyền"].apply(lambda v: f"{v:,.0f}")
-                st.dataframe(top_vn_spill, use_container_width=True, hide_index=True)
+                st.dataframe(top_vn_spill, width="stretch", hide_index=True)
             else:
                 st.caption("Cảng nguồn này chưa ghi nhận lan truyền trực tiếp tới cảng Việt Nam.")
     else:

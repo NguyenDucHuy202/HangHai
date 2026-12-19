@@ -79,22 +79,22 @@ port_labels = {
 st.markdown("##### :material/bolt: Hải trình Mẫu Phổ biến (Quick Presets)")
 col_p1, col_p2, col_p3, col_p4 = st.columns(4)
 with col_p1:
-    if st.button(":material/directions_boat: Cái Mép ➔ Rotterdam", use_container_width=True):
+    if st.button(":material/directions_boat: Cái Mép ➔ Rotterdam", width="stretch"):
         st.session_state["src_selector"] = "port903"
         st.session_state["dst_selector"] = "port1114"
         st.rerun()
 with col_p2:
-    if st.button(":material/directions_boat: Hải Phòng ➔ Singapore", use_container_width=True):
+    if st.button(":material/directions_boat: Hải Phòng ➔ Singapore", width="stretch"):
         st.session_state["src_selector"] = "port434"
         st.session_state["dst_selector"] = "port1201"
         st.rerun()
 with col_p3:
-    if st.button(":material/directions_boat: TP.HCM ➔ Thượng Hải", use_container_width=True):
+    if st.button(":material/directions_boat: TP.HCM ➔ Thượng Hải", width="stretch"):
         st.session_state["src_selector"] = "port903"
         st.session_state["dst_selector"] = "port1182"
         st.rerun()
 with col_p4:
-    if st.button(":material/directions_boat: Đà Nẵng ➔ Los Angeles", use_container_width=True):
+    if st.button(":material/directions_boat: Đà Nẵng ➔ Los Angeles", width="stretch"):
         st.session_state["src_selector"] = "port819"
         st.session_state["dst_selector"] = "port240"
         st.rerun()
@@ -433,7 +433,7 @@ if k_paths and len(k_paths) > 0:
 
     dynamic_view = get_route_view_state(primary_coords)
     deck_map = render_deck(map_layers, view_state=dynamic_view, map_style="satellite", height=540)
-    st.pydeck_chart(deck_map, use_container_width=True)
+    st.pydeck_chart(deck_map, width="stretch")
 
     # 7. Interactive Plotly Voyage Timeline (Horizontal Stacked Bar)
     st.markdown("### :material/schedule: Dòng thời gian Hải trình các Chặng (Voyage Timeline)")
@@ -477,7 +477,7 @@ if k_paths and len(k_paths) > 0:
         margin=dict(l=40, r=20, t=20, b=40),
         height=220 + len(k_paths) * 35,
     )
-    st.plotly_chart(fig_timeline, use_container_width=True)
+    st.plotly_chart(fig_timeline, width="stretch")
 
     # 8. Comparison Table across K Routes
     st.markdown("### :material/analytics: Bảng So sánh Chi tiết các Tuyến Lựa chọn")
@@ -502,7 +502,7 @@ if k_paths and len(k_paths) > 0:
             "Khoảng cách (km)": "{:,.0f}",
             "Hải lý (NM)": "{:,.0f}",
         }),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

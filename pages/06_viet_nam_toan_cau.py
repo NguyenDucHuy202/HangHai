@@ -152,11 +152,11 @@ with col_ctrl1:
 
 with col_ctrl2:
     if st.session_state["lsbci_playing"]:
-        if st.button("⏹ Tạm dừng", type="primary", use_container_width=True):
+        if st.button("⏹ Tạm dừng", type="primary", width="stretch"):
             st.session_state["lsbci_playing"] = False
             st.rerun()
     else:
-        if st.button("▶ Tự động chạy", use_container_width=True):
+        if st.button("▶ Tự động chạy", width="stretch"):
             st.session_state["lsbci_playing"] = True
             st.rerun()
 
@@ -402,7 +402,7 @@ with tab_map:
             "style": {"backgroundColor": "#0F172A", "color": "#FFFFFF", "fontSize": "12px", "borderRadius": "4px"},
         },
     )
-    st.pydeck_chart(deck, use_container_width=True)
+    st.pydeck_chart(deck, width="stretch")
 
     # Top 10 Bilateral Partners Table
     st.markdown(f"#### :material/table_rows: Top 10 Đối tác Vận tải Container Song phương Hàng đầu của Việt Nam ({selected_quarter})")
@@ -418,7 +418,7 @@ with tab_map:
             "Điểm số LSBCI": top10_vn["value"].map(lambda v: f"{float(v):.4f}"),
             "Thuộc Khung xương Disparity": top10_vn["is_in_backbone"].map(lambda b: ":material/verified: Cốt lõi (α ≤ 0.15)" if b else "⚪ Thường nhật"),
         })
-        st.dataframe(display_df, use_container_width=True, hide_index=True)
+        st.dataframe(display_df, width="stretch", hide_index=True)
     else:
         st.info("Đang cập nhật danh mục đối tác song phương.")
 
@@ -507,7 +507,7 @@ with tab_trends:
         margin=dict(l=40, r=20, t=50, b=60),
         height=420,
     )
-    st.plotly_chart(fig_asean, use_container_width=True)
+    st.plotly_chart(fig_asean, width="stretch")
 
     # Correlation Analysis with PortWatch Calls
     st.markdown("#### :material/scatter_plot: Tương quan giữa Lượt tàu Ghé Cảng Việt Nam (PortWatch) và Chỉ số LSBCI")
@@ -559,7 +559,7 @@ with tab_trends:
                 margin=dict(l=40, r=40, t=40, b=40),
                 height=340,
             )
-            st.plotly_chart(fig_dual, use_container_width=True)
+            st.plotly_chart(fig_dual, width="stretch")
 
         with col_scatter:
             # Scatter Correlation using NumPy linear regression (zero external dependency)
@@ -602,7 +602,7 @@ with tab_trends:
                 margin=dict(l=40, r=20, t=40, b=40),
                 height=340,
             )
-            st.plotly_chart(fig_scat, use_container_width=True)
+            st.plotly_chart(fig_scat, width="stretch")
     else:
         st.info("Dữ liệu giao thoa chuỗi thời gian đang tổng hợp.")
 
@@ -698,7 +698,7 @@ with tab_sankey:
         margin=dict(l=30, r=30, t=50, b=30),
         height=440,
     )
-    st.plotly_chart(fig_sankey, use_container_width=True)
+    st.plotly_chart(fig_sankey, width="stretch")
 
     st.markdown("""
     **Nhận định Phân tích SNA:**

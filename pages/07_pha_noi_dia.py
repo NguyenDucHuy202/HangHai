@@ -262,7 +262,7 @@ with tab_map:
             "style": {"backgroundColor": "#0F172A", "color": "#FFFFFF", "fontSize": "12px", "borderRadius": "4px"},
         },
     )
-    st.pydeck_chart(deck_map, use_container_width=True)
+    st.pydeck_chart(deck_map, width="stretch")
 
 # ---------------------------------------------------------------------------
 # TAB 2: Tìm Luồng Di chuyển Điểm – Điểm (Route Planner)
@@ -362,7 +362,7 @@ with tab_planner:
 
             # Itinerary Table
             st.markdown("##### :material/timeline: Dòng thời gian Hành trình chi tiết:")
-            st.dataframe(pd.DataFrame(itinerary_steps), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(itinerary_steps), width="stretch", hide_index=True)
 
             # Highlighted Map
             st.markdown("##### :material/map: Tuyến đường Highlight trên Bản đồ (Màu Vàng Hổ Phách):")
@@ -415,7 +415,7 @@ with tab_planner:
             route_view = pdk.ViewState(latitude=mid_lat, longitude=mid_lon, zoom=7.5, pitch=0)
 
             deck_hl = render_deck(hl_layers, view_state=route_view, height=450)
-            st.pydeck_chart(deck_hl, use_container_width=True)
+            st.pydeck_chart(deck_hl, width="stretch")
 
         else:
             # Informative guidance for disconnected components
@@ -458,7 +458,7 @@ with tab_terminals:
             "Các bến liên kết trực tiếp": ", ".join(neighbor_names) if neighbor_names else "Không có",
         })
 
-    st.dataframe(pd.DataFrame(terminal_records), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(terminal_records), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
 # TAB 4: Danh mục 17 Tuyến phà Nội địa
@@ -492,7 +492,7 @@ with tab_routes:
                 "Phân vùng cụm": node_dict.get(u, {}).get("region", "Ven biển"),
             })
 
-    st.dataframe(pd.DataFrame(route_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(route_rows), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
 # 5. Mandatory "💡 Kiến thức SNA" Expander

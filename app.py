@@ -90,6 +90,11 @@ pages = {
         st.Page("pages/03_cong_dong.py", title="Phát hiện cộng đồng", icon=":material/hub:"),
         st.Page("pages/08_cau_truc_mang.py", title="Cấu trúc mạng toàn cầu", icon=":material/analytics:"),
     ],
+    "Mạng tàu – cảng (8K node)": [
+        st.Page("pages/10_mang_tau_cang.py", title="Mạng hai phía tàu – cảng", icon=":material/device_hub:"),
+        st.Page("pages/11_lan_truyen.py", title="Lan truyền ảnh hưởng (IC/LT)", icon=":material/coronavirus:"),
+        st.Page("pages/12_goi_y.py", title="Gợi ý cảng cho tàu", icon=":material/recommend:"),
+    ],
     "An ninh & Mô phỏng sự cố": [
         st.Page("pages/04_mo_phong_su_co.py", title="Mô phỏng sự cố & gián đoạn", icon=":material/warning:"),
     ],

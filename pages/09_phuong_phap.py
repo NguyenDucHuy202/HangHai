@@ -311,7 +311,7 @@ for _, row in raw_summary_df.iterrows():
     })
 
 audit_display_df = pd.DataFrame(formatted_audit_rows)
-st.dataframe(audit_display_df, use_container_width=True, hide_index=True)
+st.dataframe(audit_display_df, width="stretch", hide_index=True)
 
 
 # ---------------------------------------------------------------------------
@@ -333,7 +333,7 @@ inv_table_df = pd.DataFrame([
     }
     for item in artifacts_inv
 ])
-st.dataframe(inv_table_df, use_container_width=True, hide_index=True)
+st.dataframe(inv_table_df, width="stretch", hide_index=True)
 
 # Interactive Schema & Sample Inspector
 col_sel, col_info = st.columns([4, 6])
@@ -365,7 +365,7 @@ if selected_artifact.endswith(".parquet"):
         with st.expander(f":material/preview: Xem trước 3 bản ghi đầu tiên của `{selected_artifact}`"):
             try:
                 sample_df = pd.read_parquet(art_path)
-                st.dataframe(sample_df.head(3), use_container_width=True)
+                st.dataframe(sample_df.head(3), width="stretch")
             except Exception as e:
                 st.caption(f"Không thể nạp mẫu: {e}")
 

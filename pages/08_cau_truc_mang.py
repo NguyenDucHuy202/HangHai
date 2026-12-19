@@ -213,7 +213,7 @@ with tab_scalefree:
         margin=dict(l=40, r=20, t=50, b=40),
         height=420,
     )
-    st.plotly_chart(fig_loglog, use_container_width=True)
+    st.plotly_chart(fig_loglog, width="stretch")
 
     # Vuong Log-Likelihood Ratio Comparison Cards & Table
     st.markdown("#### :material/balance: Kiểm định Hợp lý Cực đại Vuong Log-Likelihood Ratio (Model Selection)")
@@ -299,7 +299,7 @@ with tab_richclub:
             margin=dict(l=40, r=20, t=50, b=40),
             height=360,
         )
-        st.plotly_chart(fig_rc, use_container_width=True)
+        st.plotly_chart(fig_rc, width="stretch")
 
     with col_rc_desc:
         st.markdown("#### :material/diamond: Câu lạc bộ Thượng lưu (Rich-Club)")
@@ -426,7 +426,7 @@ with tab_burt:
         margin=dict(l=40, r=20, t=50, b=40),
         height=480,
     )
-    st.plotly_chart(fig_burt, use_container_width=True)
+    st.plotly_chart(fig_burt, width="stretch")
 
     # Ranking Table of Strategic Brokers
     st.markdown("#### :material/military_tech: Xếp hạng Top 5 Cảng Môi giới Chiến lược Việt Nam (Lowest Constraint & High Betweenness)")
@@ -442,7 +442,7 @@ with tab_burt:
             "Effective Size": f"{float(r.get('effective_size', 0)):.1f}" if pd.notna(r.get("effective_size")) else "N/A",
             "Đánh giá vị thế": "Nhà môi giới chiến lược quốc tế (Q1)" if float(r["betweenness"]) > med_b and float(r["constraint"]) < med_c else "Cầu nối khu vực",
         })
-    st.dataframe(pd.DataFrame(broker_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(broker_rows), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
 # TAB 4: Phân rã Vỏ lõi k-Core (Core Nucleus Decomposition)
@@ -506,7 +506,7 @@ with tab_kcore:
         margin=dict(l=40, r=20, t=40, b=40),
         height=340,
     )
-    st.plotly_chart(fig_kcore, use_container_width=True)
+    st.plotly_chart(fig_kcore, width="stretch")
 
     # Spotlight on exactly 5 Vietnamese Ports in Maximum Core Nucleus (k=120)
     st.markdown("#### :material/star: Vinh danh 5 Cảng biển Việt Nam trong Lõi Cực đại Toàn cầu ($k = 120$)")
@@ -524,7 +524,7 @@ with tab_kcore:
             "Burt's Constraint": f"{float(r['constraint']):.4f}",
             "Vai trò chiến lược": "Cửa ngõ nước sâu quốc tế đón siêu tàu mẹ" if "Phu My" in r["name"] or "Hai Phong" in r["name"] else "Trung tâm công nghiệp & tiếp vận trọng điểm",
         })
-    st.dataframe(pd.DataFrame(k120_display), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(k120_display), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
 # 5. Mandatory "💡 Kiến thức SNA" Expander

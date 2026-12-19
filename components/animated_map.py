@@ -14,7 +14,6 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 import streamlit as st
-import streamlit.components.v1 as components
 
 from core.data import load_trips
 
@@ -62,4 +61,4 @@ def render_trips_animation(
     injected_html = html_content.replace("__TRIPS_DATA__", trips_json)
 
     # 4. Render embedded HTML iframe
-    components.html(injected_html, height=height, scrolling=False)
+    st.iframe(injected_html, width="stretch", height=height)

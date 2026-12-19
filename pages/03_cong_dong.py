@@ -219,7 +219,7 @@ with col_map:
     ]
     camera_view = VIEW_SEA if algo_short == "Girvan-Newman" else VIEW_GLOBAL
     deck = render_deck(deck_layers, view_state=camera_view, height=580)
-    st.pydeck_chart(deck, use_container_width=True)
+    st.pydeck_chart(deck, width="stretch")
 
 with col_panel:
     st.markdown("##### 🇻🇳 Phân tích Cảng Việt Nam")
@@ -255,7 +255,7 @@ with col_panel:
             "Số cảng": len(c_sub),
             "Quốc gia chính": top_c_str,
         })
-    st.dataframe(pd.DataFrame(cluster_top_countries), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(cluster_top_countries), width="stretch", hide_index=True)
 
 st.markdown("---")
 
@@ -294,7 +294,7 @@ with tab_benchmark:
             "NMI vs Leiden": "{:.3f}",
             "ARI vs Leiden": "{:.3f}",
         }),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -333,7 +333,7 @@ with tab_benchmark:
             margin=dict(l=30, r=20, t=30, b=30),
             height=340,
         )
-        st.plotly_chart(fig_nmi, use_container_width=True)
+        st.plotly_chart(fig_nmi, width="stretch")
 
     with col_h2:
         st.markdown("##### :material/thermostat: Ma trận Nhiệt ARI Pairwise (6x6)")
@@ -354,7 +354,7 @@ with tab_benchmark:
             margin=dict(l=30, r=20, t=30, b=30),
             height=340,
         )
-        st.plotly_chart(fig_ari, use_container_width=True)
+        st.plotly_chart(fig_ari, width="stretch")
 
     # Cluster sizes distribution for active algorithm
     st.markdown(f"##### :material/bar_chart: Phân bố Quy mô Cộng đồng ({algo_short})")
@@ -377,7 +377,7 @@ with tab_benchmark:
         margin=dict(l=30, r=20, t=20, b=30),
         height=280,
     )
-    st.plotly_chart(fig_bar, use_container_width=True)
+    st.plotly_chart(fig_bar, width="stretch")
 
 # ---------------------------------------------------------------------------
 # TAB 2: GIRVAN-NEWMAN SOUTHEAST ASIA FORCE-DIRECTED GRAPH
@@ -489,11 +489,11 @@ with tab_gn:
         margin=dict(l=20, r=20, t=40, b=20),
         height=480,
     )
-    st.plotly_chart(fig_gn, use_container_width=True)
+    st.plotly_chart(fig_gn, width="stretch")
 
     if cut_edges_list:
         st.markdown(f"**Danh sách các Cạnh bị Cắt tại Bước {gn_step}:**")
-        st.dataframe(pd.DataFrame(cut_edges_list).head(10), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(cut_edges_list).head(10), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------------
 # TAB 3: STABILITY ANALYSIS (10-SEED NMI BOXPLOT)
@@ -534,7 +534,7 @@ with tab_stability:
         margin=dict(l=30, r=20, t=30, b=30),
         height=380,
     )
-    st.plotly_chart(fig_box, use_container_width=True)
+    st.plotly_chart(fig_box, width="stretch")
 
     st.info(
         ":material/tips_and_updates: **Nhận định Chuyên gia:** Các thuật toán **Greedy Modularity** và **Girvan-Newman** đạt độ ổn định tuyệt đối (Std = 0.000) "

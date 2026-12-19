@@ -1,0 +1,691 @@
+{
+  "input": {
+    "edges": 63612,
+    "vessels": 5627,
+    "ports": 2559,
+    "nodes": 8186,
+    "vn_ports": 415
+  },
+  "paths": {
+    "bip_lcc_nodes": 8177,
+    "bip_diameter": 12,
+    "bip_apl": 3.53,
+    "bip_hist": {
+      "1": 63607,
+      "2": 7170303,
+      "3": 9398024,
+      "4": 10652294,
+      "5": 4553537,
+      "6": 1180389,
+      "7": 335195,
+      "8": 61922,
+      "9": 10733,
+      "10": 1522,
+      "11": 46,
+      "12": 4
+    },
+    "port_lcc_nodes": 2554,
+    "port_diameter": 6,
+    "port_apl": 2.169,
+    "port_hist": {
+      "1": 117715,
+      "2": 2522383,
+      "3": 574451,
+      "4": 44255,
+      "5": 1373,
+      "6": 4
+    },
+    "port_transitivity": 0.2763,
+    "port_avg_clustering": 0.7346,
+    "rand_clustering": 0.036,
+    "rand_apl": 1.999,
+    "small_world_sigma": 18.8,
+    "bip_examples": [
+      {
+        "from": "P:VNM:PHU MY",
+        "to": "P:CHN:NINGBO",
+        "hops": 2,
+        "path": "VNM:PHU MY → CONTI CONQUEST → CHN:NINGBO"
+      },
+      {
+        "from": "P:VNM:HAI PHONG",
+        "to": "P:MYS:PORT KLANG",
+        "hops": 2,
+        "path": "VNM:HAI PHONG → ANBIEN BAY → MYS:PORT KLANG"
+      },
+      {
+        "from": "P:VNM:HOCHIMINH",
+        "to": "P:CHN:SHANG HAI",
+        "hops": 2,
+        "path": "VNM:HOCHIMINH → ETERNAL RAJANG → CHN:SHANG HAI"
+      },
+      {
+        "from": "P:VNM:DUNG QUAT",
+        "to": "P:TWN:KAOHSIUNG",
+        "hops": 2,
+        "path": "VNM:DUNG QUAT → DERYOUNG SUCCESS → TWN:KAOHSIUNG"
+      }
+    ],
+    "weighted_examples": [
+      {
+        "from": "P:VNM:PHU MY",
+        "to": "P:CHN:NINGBO",
+        "path": "VNM:PHU MY → CHN:NINGBO"
+      },
+      {
+        "from": "P:VNM:HAI PHONG",
+        "to": "P:MYS:PORT KLANG",
+        "path": "VNM:HAI PHONG → VNM:PHU MY → MYS:PORT KLANG"
+      }
+    ]
+  },
+  "components": {
+    "n_components": 5,
+    "sizes": [
+      8177,
+      3,
+      2,
+      2,
+      2
+    ],
+    "lcc_frac": 0.9989,
+    "articulation_points": 628,
+    "articulation_ports": 56,
+    "top_articulation_ports": [
+      "VNM:LACH HUYEN",
+      "VNM:DONGNAI",
+      "VNM:HOCHIMINH",
+      "VNM:VUNG TAU",
+      "VNM:CAMPHA",
+      "VNM:HAI PHONG",
+      "VNM:VNM_597",
+      "VNM:HAIPHONG",
+      "VNM:VN CRB",
+      "VNM:VNM_81"
+    ],
+    "bridges": 932,
+    "max_coreness_bip": 15,
+    "port_proj_max_coreness": 120,
+    "port_proj_inner_core_size": 259,
+    "port_proj_inner_core_sample": [
+      "ARE:FUJAIRAH",
+      "ARG:SAN LORENZO",
+      "ARG:ZONA COMUN",
+      "AUS:A KAOHSIUNG",
+      "AUS:ANS",
+      "AUS:BRISBANE",
+      "AUS:FREMANTLE",
+      "AUS:SHAN",
+      "BGD:CHITTAGONG",
+      "BRA:SANTOS",
+      "BRN:MUARA",
+      "CAN:VANCOUVER",
+      "CHN:AI",
+      "CHN:AO",
+      "CHN:BA YU QUAN"
+    ],
+    "robust_Bậc cao trước": {
+      "lcc_after_20pct": 0.629,
+      "frac_to_half": null
+    },
+    "robust_Betweenness cao trước": {
+      "lcc_after_20pct": 0.647,
+      "frac_to_half": null
+    },
+    "robust_Ngẫu nhiên": {
+      "lcc_after_20pct": 0.924,
+      "frac_to_half": null
+    }
+  },
+  "communities": [
+    {
+      "algorithm": "Louvain",
+      "communities": 25,
+      "modularity": 0.5342,
+      "barber_Q": 0.5351,
+      "largest": 2427,
+      "NMI_vs_Leiden": 0.635
+    },
+    {
+      "algorithm": "Leiden",
+      "communities": 23,
+      "modularity": 0.5405,
+      "barber_Q": 0.5416,
+      "largest": 2172,
+      "NMI_vs_Leiden": 1.0
+    },
+    {
+      "algorithm": "Label Propagation",
+      "communities": 63,
+      "modularity": 0.2631,
+      "barber_Q": 0.2632,
+      "largest": 7297,
+      "NMI_vs_Leiden": 0.322
+    },
+    {
+      "algorithm": "Infomap",
+      "communities": 254,
+      "modularity": 0.4883,
+      "barber_Q": 0.4888,
+      "largest": 1526,
+      "NMI_vs_Leiden": 0.486
+    }
+  ],
+  "influence": {
+    "model_note": "Weighted Cascade trên mạng chiếu cảng–cảng: p(u→v)=w_uv/s_v; LT ngưỡng ngẫu nhiên U(0,1)",
+    "ms_per_ic_run": 1.5,
+    "R_select": 80,
+    "R_eval": 200,
+    "table_k10": [
+      {
+        "model": "IC",
+        "strategy": "Bậc (degree)",
+        "spread": 960.735,
+        "spread_pct": 37.54
+      },
+      {
+        "model": "IC",
+        "strategy": "PageRank",
+        "spread": 957.36,
+        "spread_pct": 37.41
+      },
+      {
+        "model": "IC",
+        "strategy": "Betweenness",
+        "spread": 939.7,
+        "spread_pct": 36.72
+      },
+      {
+        "model": "IC",
+        "strategy": "Ngẫu nhiên",
+        "spread": 53.565,
+        "spread_pct": 2.09
+      },
+      {
+        "model": "IC",
+        "strategy": "CELF greedy",
+        "spread": 936.95,
+        "spread_pct": 36.61
+      },
+      {
+        "model": "LT",
+        "strategy": "Bậc (degree)",
+        "spread": 2164.21,
+        "spread_pct": 84.57
+      },
+      {
+        "model": "LT",
+        "strategy": "PageRank",
+        "spread": 2184.64,
+        "spread_pct": 85.37
+      },
+      {
+        "model": "LT",
+        "strategy": "Betweenness",
+        "spread": 2166.09,
+        "spread_pct": 84.65
+      },
+      {
+        "model": "LT",
+        "strategy": "Ngẫu nhiên",
+        "spread": 96.85,
+        "spread_pct": 3.78
+      },
+      {
+        "model": "LT",
+        "strategy": "CELF greedy",
+        "spread": 2146.925,
+        "spread_pct": 83.9
+      }
+    ],
+    "celf_seeds_IC": "VNM:PHU MY; MYS:EOPL; CHN:SHANG HAI; VNM:DUNG QUAT; VNM:DONGNAI; VNM:LACH HUYEN; CHN:GUANG ZHOU; MYS:SINGAPORE; VNM:HOCHIMINH; VNM:VUNG TAU",
+    "top_single_IC": [
+      {
+        "name": "VNM:PHU MY",
+        "IC_spread": 433.8,
+        "LT_spread": 862.6
+      },
+      {
+        "name": "VNM:LACH HUYEN",
+        "IC_spread": 319.4,
+        "LT_spread": 653.2
+      },
+      {
+        "name": "CHN:SHANG HAI",
+        "IC_spread": 302.3,
+        "LT_spread": 573.8
+      },
+      {
+        "name": "MYS:EOPL",
+        "IC_spread": 296.2,
+        "LT_spread": 664.4
+      },
+      {
+        "name": "CHN:GUANGZHOU CN",
+        "IC_spread": 255.5,
+        "LT_spread": 536.2
+      },
+      {
+        "name": "VNM:DONGNAI",
+        "IC_spread": 253.7,
+        "LT_spread": 502.2
+      },
+      {
+        "name": "VNM:DUNG QUAT",
+        "IC_spread": 245.3,
+        "LT_spread": 456.0
+      },
+      {
+        "name": "MYS:SINGAPORE",
+        "IC_spread": 234.1,
+        "LT_spread": 478.2
+      },
+      {
+        "name": "VNM:CAILAN",
+        "IC_spread": 200.1,
+        "LT_spread": 353.9
+      },
+      {
+        "name": "CHN:GUANG ZHOU",
+        "IC_spread": 197.3,
+        "LT_spread": 405.1
+      }
+    ],
+    "vn_seeds": [
+      "VNM:PHU MY",
+      "VNM:LACH HUYEN",
+      "VNM:DONGNAI",
+      "VNM:DUNG QUAT",
+      "VNM:HOCHIMINH",
+      "VNM:VUNG TAU",
+      "VNM:CAILAN",
+      "VNM:CAMPHA",
+      "VNM:VNM_597",
+      "VNM:HAI PHONG"
+    ],
+    "vn_expected_reach": 858.2,
+    "vn_expected_reach_foreign": 696.2,
+    "vn_top_foreign_reached": [
+      {
+        "name": "TUR:BER",
+        "prob_reached": 1.0
+      },
+      {
+        "name": "PNG:ORO BAY",
+        "prob_reached": 0.537
+      },
+      {
+        "name": "MYS:MY KEM",
+        "prob_reached": 0.53
+      },
+      {
+        "name": "MYS:MIRI",
+        "prob_reached": 0.507
+      },
+      {
+        "name": "PYF:PAPEETE",
+        "prob_reached": 0.5
+      },
+      {
+        "name": "PNG:FONSEN PNG",
+        "prob_reached": 0.497
+      },
+      {
+        "name": "ARE:DXB ANCHORAGE",
+        "prob_reached": 0.497
+      },
+      {
+        "name": "PHL:SANYA",
+        "prob_reached": 0.49
+      },
+      {
+        "name": "THA:MAHACHAI",
+        "prob_reached": 0.49
+      },
+      {
+        "name": "MYS:SIBU",
+        "prob_reached": 0.487
+      }
+    ]
+  },
+  "recommend": {
+    "test_edges": 12658,
+    "test_vessels": 5136,
+    "eval": [
+      {
+        "method": "Phổ biến (popularity)",
+        "P@5": 0.0643,
+        "P@10": 0.0518,
+        "R@5": 0.1284,
+        "R@10": 0.2112,
+        "HR@5": 0.2893,
+        "HR@10": 0.4291,
+        "NDCG@10": 0.1433
+      },
+      {
+        "method": "ItemCF (cosine)",
+        "P@5": 0.1527,
+        "P@10": 0.1045,
+        "R@5": 0.3326,
+        "R@10": 0.4448,
+        "HR@5": 0.5781,
+        "HR@10": 0.6939,
+        "NDCG@10": 0.3386
+      },
+      {
+        "method": "UserCF (cosine)",
+        "P@5": 0.1057,
+        "P@10": 0.0775,
+        "R@5": 0.2353,
+        "R@10": 0.3369,
+        "HR@5": 0.4457,
+        "HR@10": 0.5814,
+        "NDCG@10": 0.2412
+      },
+      {
+        "method": "L3 chuẩn hoá",
+        "P@5": 0.116,
+        "P@10": 0.0856,
+        "R@5": 0.2585,
+        "R@10": 0.376,
+        "HR@5": 0.4776,
+        "HR@10": 0.6223,
+        "NDCG@10": 0.2698
+      },
+      {
+        "method": "L3 + ItemCF (rank-avg)",
+        "P@5": 0.1388,
+        "P@10": 0.0961,
+        "R@5": 0.3065,
+        "R@10": 0.4166,
+        "HR@5": 0.5432,
+        "HR@10": 0.6661,
+        "NDCG@10": 0.3093
+      }
+    ],
+    "best": "ItemCF (cosine)"
+  },
+  "gephi": {
+    "bipartite_nodes": 8186,
+    "bipartite_edges": 63612,
+    "backbone_nodes": 2559,
+    "backbone_edges": 18822
+  },
+  "top_ports": {
+    "degree": [
+      "VNM:PHU MY",
+      "VNM:LACH HUYEN",
+      "MYS:EOPL",
+      "CHN:SHANG HAI",
+      "CHN:GUANGZHOU CN",
+      "VNM:DONGNAI",
+      "VNM:DUNG QUAT",
+      "CHN:HONGKONG",
+      "MYS:SINGAPORE",
+      "VNM:HOCHIMINH"
+    ],
+    "pagerank": [
+      "VNM:PHU MY",
+      "VNM:VUNG TAU",
+      "VNM:LACH HUYEN",
+      "VNM:DONGNAI",
+      "CHN:SHANG HAI",
+      "VNM:HAI PHONG",
+      "MYS:EOPL",
+      "VNM:DUNG QUAT",
+      "CHN:GUANGZHOU CN",
+      "VNM:CAMPHA"
+    ],
+    "betweenness": [
+      "VNM:PHU MY",
+      "VNM:LACH HUYEN",
+      "MYS:EOPL",
+      "VNM:DONGNAI",
+      "VNM:DUNG QUAT",
+      "CHN:SHANG HAI",
+      "VNM:HOCHIMINH",
+      "VNM:HAI PHONG",
+      "VNM:CAMPHA",
+      "VNM:CAILAN"
+    ],
+    "closeness": [
+      "VNM:PHU MY",
+      "VNM:LACH HUYEN",
+      "MYS:EOPL",
+      "CHN:SHANG HAI",
+      "VNM:DUNG QUAT",
+      "VNM:HOCHIMINH",
+      "VNM:DONGNAI",
+      "CHN:GUANGZHOU CN",
+      "CHN:HONGKONG",
+      "MYS:SINGAPORE"
+    ],
+    "eigenvector": [
+      "VNM:VUNG TAU",
+      "VNM:VNM_81",
+      "VNM:DONGNAI",
+      "VNM:PHU MY",
+      "VNM:LONG BINH",
+      "VNM:DONG NAI",
+      "VNM:CAI MEP VIETNAM",
+      "VNM:VNM_119",
+      "VNM:HOCHIMINH",
+      "VNM:VNM_91"
+    ]
+  },
+  "top_ports_proj": {
+    "strength": [
+      "VNM:PHU MY",
+      "VNM:LACH HUYEN",
+      "MYS:EOPL",
+      "CHN:SHANG HAI",
+      "CHN:GUANGZHOU CN",
+      "VNM:DONGNAI",
+      "VNM:DUNG QUAT",
+      "CHN:HONGKONG",
+      "MYS:SINGAPORE",
+      "VNM:HOCHIMINH"
+    ],
+    "pagerank": [
+      "VNM:PHU MY",
+      "MYS:EOPL",
+      "VNM:LACH HUYEN",
+      "CHN:SHANG HAI",
+      "CHN:GUANGZHOU CN",
+      "VNM:DONGNAI",
+      "VNM:DUNG QUAT",
+      "CHN:HONGKONG",
+      "MYS:SINGAPORE",
+      "VNM:HOCHIMINH"
+    ],
+    "betweenness": [
+      "VNM:PHU MY",
+      "MYS:EOPL",
+      "CHN:SHANG HAI",
+      "VNM:LACH HUYEN",
+      "VNM:DONGNAI",
+      "VNM:HAI PHONG",
+      "VNM:DUNG QUAT",
+      "CHN:HONGKONG",
+      "CHN:GUANGZHOU CN",
+      "VNM:CAILAN"
+    ],
+    "closeness": [
+      "VNM:PHU MY",
+      "MYS:EOPL",
+      "VNM:LACH HUYEN",
+      "VNM:VUNG TAU",
+      "CHN:SHANG HAI",
+      "VNM:HOCHIMINH",
+      "CHN:GUANGZHOU CN",
+      "VNM:DUNG QUAT",
+      "VNM:DONGNAI",
+      "MYS:SINGAPORE"
+    ]
+  },
+  "top_ports_table": [
+    {
+      "name": "VNM:PHU MY",
+      "degree": 1879,
+      "pagerank": 0.01358,
+      "betweenness": 0.17158,
+      "closeness": 0.39757,
+      "eigenvector": 0.01046,
+      "coreness": 15
+    },
+    {
+      "name": "VNM:VUNG TAU",
+      "degree": 780,
+      "pagerank": 0.01338,
+      "betweenness": 0.04059,
+      "closeness": 0.33885,
+      "eigenvector": 1.0,
+      "coreness": 15
+    },
+    {
+      "name": "VNM:LACH HUYEN",
+      "degree": 1370,
+      "pagerank": 0.01223,
+      "betweenness": 0.11004,
+      "closeness": 0.37074,
+      "eigenvector": 0.00132,
+      "coreness": 15
+    },
+    {
+      "name": "VNM:DONGNAI",
+      "degree": 1003,
+      "pagerank": 0.01109,
+      "betweenness": 0.06122,
+      "closeness": 0.35092,
+      "eigenvector": 0.02879,
+      "coreness": 15
+    },
+    {
+      "name": "CHN:SHANG HAI",
+      "degree": 1143,
+      "pagerank": 0.00939,
+      "betweenness": 0.05246,
+      "closeness": 0.35714,
+      "eigenvector": 0.00011,
+      "coreness": 15
+    },
+    {
+      "name": "VNM:HAI PHONG",
+      "degree": 668,
+      "pagerank": 0.00771,
+      "betweenness": 0.05004,
+      "closeness": 0.32389,
+      "eigenvector": 0.00115,
+      "coreness": 14
+    },
+    {
+      "name": "MYS:EOPL",
+      "degree": 1310,
+      "pagerank": 0.00762,
+      "betweenness": 0.08782,
+      "closeness": 0.36834,
+      "eigenvector": 0.00013,
+      "coreness": 15
+    },
+    {
+      "name": "VNM:DUNG QUAT",
+      "degree": 951,
+      "pagerank": 0.00697,
+      "betweenness": 0.0607,
+      "closeness": 0.35155,
+      "eigenvector": 0.00135,
+      "coreness": 15
+    },
+    {
+      "name": "CHN:GUANGZHOU CN",
+      "degree": 1040,
+      "pagerank": 0.00677,
+      "betweenness": 0.03797,
+      "closeness": 0.34787,
+      "eigenvector": 0.0001,
+      "coreness": 15
+    },
+    {
+      "name": "VNM:CAMPHA",
+      "degree": 671,
+      "pagerank": 0.00648,
+      "betweenness": 0.04963,
+      "closeness": 0.33731,
+      "eigenvector": 0.00039,
+      "coreness": 15
+    }
+  ],
+  "port_proj_stats": {
+    "nodes": 2559,
+    "edges": 117716,
+    "density": 0.036,
+    "assortativity": -0.2476,
+    "bip_assortativity": -0.2484
+  },
+  "spearman_ports": {
+    "degree": {
+      "degree": 1.0,
+      "strength": 0.971,
+      "pagerank": 0.908,
+      "eigenvector": 0.757,
+      "closeness": 0.867,
+      "betweenness": 0.956,
+      "coreness": 0.986
+    },
+    "strength": {
+      "degree": 0.971,
+      "strength": 1.0,
+      "pagerank": 0.942,
+      "eigenvector": 0.752,
+      "closeness": 0.81,
+      "betweenness": 0.939,
+      "coreness": 0.95
+    },
+    "pagerank": {
+      "degree": 0.908,
+      "strength": 0.942,
+      "pagerank": 1.0,
+      "eigenvector": 0.662,
+      "closeness": 0.703,
+      "betweenness": 0.905,
+      "coreness": 0.878
+    },
+    "eigenvector": {
+      "degree": 0.757,
+      "strength": 0.752,
+      "pagerank": 0.662,
+      "eigenvector": 1.0,
+      "closeness": 0.773,
+      "betweenness": 0.73,
+      "coreness": 0.745
+    },
+    "closeness": {
+      "degree": 0.867,
+      "strength": 0.81,
+      "pagerank": 0.703,
+      "eigenvector": 0.773,
+      "closeness": 1.0,
+      "betweenness": 0.771,
+      "coreness": 0.891
+    },
+    "betweenness": {
+      "degree": 0.956,
+      "strength": 0.939,
+      "pagerank": 0.905,
+      "eigenvector": 0.73,
+      "closeness": 0.771,
+      "betweenness": 1.0,
+      "coreness": 0.918
+    },
+    "coreness": {
+      "degree": 0.986,
+      "strength": 0.95,
+      "pagerank": 0.878,
+      "eigenvector": 0.745,
+      "closeness": 0.891,
+      "betweenness": 0.918,
+      "coreness": 1.0
+    }
+  },
+  "runtime_s": 269.7
+}
