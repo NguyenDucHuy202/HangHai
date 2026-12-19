@@ -202,7 +202,7 @@ def vn_stars_layer(nodes_df: pd.DataFrame) -> pdk.Layer:
     if len(vn_df) == 0:
         return pdk.Layer("ScatterplotLayer", id="vn_stars", data=[], get_position=["lon", "lat"])
 
-    vn_df["star_radius"] = 9000.0
+    vn_df["star_radius"] = 5000.0
     vn_df["country"] = "Việt Nam"
     vn_df["iso3"] = "VNM 🇻🇳"
     if "pagerank" in vn_df.columns:
@@ -220,12 +220,13 @@ def vn_stars_layer(nodes_df: pd.DataFrame) -> pdk.Layer:
         data=vn_df,
         get_position=["lon", "lat"],
         get_radius="star_radius",
-        get_fill_color=RGB_STAR + [255],
-        get_line_color=RGB_VN_RED + [255],
+        get_fill_color=RGB_STAR + [165],
+        get_line_color=RGB_VN_RED + [190],
         stroked=True,
         filled=True,
-        line_width_min_pixels=2,
-        radius_min_pixels=3,
+        line_width_min_pixels=1,
+        radius_min_pixels=2,
+        radius_max_pixels=7,
         pickable=True,
     )
 
@@ -615,12 +616,14 @@ def selected_route_layer(
             id="active_route_waypoints",
             data=wp_df,
             get_position=["lon", "lat"],
-            get_radius=12000,
-            get_fill_color=[245, 158, 11, 240],
-            get_line_color=[0, 119, 182, 255],
+            get_radius=8000,
+            get_fill_color=[245, 158, 11, 180],
+            get_line_color=[0, 119, 182, 200],
             stroked=True,
             filled=True,
-            line_width_min_pixels=2,
+            line_width_min_pixels=1.5,
+            radius_min_pixels=2.5,
+            radius_max_pixels=7,
             pickable=True,
         )
         layers.append(wp_layer)
@@ -682,12 +685,13 @@ def vietnam_sovereignty_layers() -> List[pdk.Layer]:
         data=islands_data,
         get_position=["lon", "lat"],
         get_radius="radius",
-        get_fill_color=[255, 215, 0, 255],
-        get_line_color=[218, 37, 29, 255],
+        get_fill_color=[255, 215, 0, 170],
+        get_line_color=[218, 37, 29, 200],
         stroked=True,
         filled=True,
-        line_width_min_pixels=2.5,
-        radius_min_pixels=4,
+        line_width_min_pixels=1.5,
+        radius_min_pixels=2.5,
+        radius_max_pixels=6,
         pickable=True,
     )
 

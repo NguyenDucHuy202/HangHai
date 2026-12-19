@@ -18,11 +18,11 @@ def _ramp(x: np.ndarray) -> List[List[int]]:
     """0 → xanh nhạt, 1 → đỏ đậm."""
     x = np.clip(np.nan_to_num(x), 0, 1)
     lo, hi = np.array([186, 230, 253]), np.array([185, 28, 28])
-    return [[int(v) for v in lo + (hi - lo) * t] + [210] for t in x]
+    return [[int(v) for v in lo + (hi - lo) * t] + [180] for t in x]
 
 
 def port_map(df: pd.DataFrame, value_col: str, color: str = "ramp", view: Optional[pdk.ViewState] = None,
-             height: int = 520, label: str = "Giá trị", radius_min: float = 15000, radius_max: float = 140000):
+             height: int = 520, label: str = "Giá trị", radius_min: float = 10000, radius_max: float = 85000):
     d = df.dropna(subset=["lat", "lon"]).copy()
     if d.empty:
         return render_deck([], view_state=view or VIEW_WORLD, map_style="satellite", height=height, include_sovereignty=False)
@@ -40,7 +40,8 @@ def port_map(df: pd.DataFrame, value_col: str, color: str = "ramp", view: Option
     d["val"] = [f"{x:,.4g}" if isinstance(x, (float, np.floating)) else str(x) for x in d[value_col]]
     layer = pdk.Layer("ScatterplotLayer", data=d[["lon", "lat", "r", "c", "name", "val"]],
                       get_position=["lon", "lat"], get_radius="r", get_fill_color="c",
-                      pickable=True, stroked=True, get_line_color=[255, 255, 255, 160], line_width_min_pixels=0.5)
+                      radius_min_pixels=2, radius_max_pixels=16,
+                      pickable=True, stroked=True, get_line_color=[255, 255, 255, 140], line_width_min_pixels=0.5)
     tip = {"html": f"<b>{{name}}</b><br/>{label}: {{val}}",
            "style": {"backgroundColor": "#0F172A", "color": "white", "fontSize": "12px"}}
     return render_deck([layer], view_state=view or VIEW_WORLD, tooltip=tip, map_style="satellite", height=height)

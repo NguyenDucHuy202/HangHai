@@ -41,10 +41,11 @@ def mini_map(visited, recs):
     a = pinfo.loc[[p for p in visited if p in pinfo.index]].dropna(subset=["lat"]).reset_index()
     b = pinfo.loc[[p for p in recs if p in pinfo.index]].dropna(subset=["lat"]).reset_index()
     a["kind"], b["kind"] = "Đã ghé", "Gợi ý"
-    l1 = pdk.Layer("ScatterplotLayer", data=a[["lon", "lat", "name", "kind"]], get_position=["lon", "lat"], get_radius=55000,
-                   get_fill_color=[0, 119, 182, 200], pickable=True)
-    l2 = pdk.Layer("ScatterplotLayer", data=b[["lon", "lat", "name", "kind"]], get_position=["lon", "lat"], get_radius=80000,
-                   get_fill_color=[245, 158, 11, 230], pickable=True, stroked=True, get_line_color=[120, 53, 15], line_width_min_pixels=1)
+    l1 = pdk.Layer("ScatterplotLayer", data=a[["lon", "lat", "name", "kind"]], get_position=["lon", "lat"], get_radius=32000,
+                   get_fill_color=[0, 119, 182, 165], radius_min_pixels=2, radius_max_pixels=8, pickable=True)
+    l2 = pdk.Layer("ScatterplotLayer", data=b[["lon", "lat", "name", "kind"]], get_position=["lon", "lat"], get_radius=45000,
+                   get_fill_color=[245, 158, 11, 175], radius_min_pixels=3, radius_max_pixels=10, pickable=True,
+                   stroked=True, get_line_color=[120, 53, 15, 180], line_width_min_pixels=1)
     return render_deck([l1, l2], view_state=VIEW_WORLD, tooltip={"text": "{kind}: {name}"}, map_style="satellite", height=430)
 
 
