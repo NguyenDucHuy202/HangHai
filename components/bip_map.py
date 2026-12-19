@@ -25,7 +25,7 @@ def port_map(df: pd.DataFrame, value_col: str, color: str = "ramp", view: Option
              height: int = 520, label: str = "Giá trị", radius_min: float = 15000, radius_max: float = 140000):
     d = df.dropna(subset=["lat", "lon"]).copy()
     if d.empty:
-        return render_deck([], view_state=view or VIEW_WORLD, map_style="light", height=height, include_sovereignty=False)
+        return render_deck([], view_state=view or VIEW_WORLD, map_style="satellite", height=height, include_sovereignty=False)
     v = d[value_col].astype(float).fillna(0).values
     vn = (v - v.min()) / (v.max() - v.min() + 1e-12)
     d["r"] = radius_min + (radius_max - radius_min) * np.sqrt(vn)
@@ -43,7 +43,7 @@ def port_map(df: pd.DataFrame, value_col: str, color: str = "ramp", view: Option
                       pickable=True, stroked=True, get_line_color=[255, 255, 255, 160], line_width_min_pixels=0.5)
     tip = {"html": f"<b>{{name}}</b><br/>{label}: {{val}}",
            "style": {"backgroundColor": "#0F172A", "color": "white", "fontSize": "12px"}}
-    return render_deck([layer], view_state=view or VIEW_WORLD, tooltip=tip, map_style="light", height=height)
+    return render_deck([layer], view_state=view or VIEW_WORLD, tooltip=tip, map_style="satellite", height=height)
 
 
 def route_layer(coords: List[List[float]], color=(218, 37, 29)) -> pdk.Layer:

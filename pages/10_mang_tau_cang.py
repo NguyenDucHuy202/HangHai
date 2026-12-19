@@ -97,7 +97,7 @@ with t2:
             lay = pdk.Layer("ScatterplotLayer", data=pp.reset_index()[["lon", "lat", "name"]], get_position=["lon", "lat"],
                             get_radius=60000, get_fill_color=[218, 37, 29, 230], pickable=True)
             st.pydeck_chart(render_deck([route_layer(pp[["lon", "lat"]].values.tolist()), lay], view_state=VIEW_WORLD,
-                                        tooltip={"text": "{name}"}, map_style="light", height=420))
+                                        tooltip={"text": "{name}"}, map_style="satellite", height=420))
         st.caption("Trên mạng hai phía, đường đi luôn xen kẽ cảng – tàu – cảng; 2 bước giữa hai cảng nghĩa là có ít nhất một tàu ghé cả hai.")
     else:
         st.warning("Hai node không cùng thành phần liên thông.")

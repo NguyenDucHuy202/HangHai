@@ -45,7 +45,7 @@ def mini_map(visited, recs):
                    get_fill_color=[0, 119, 182, 200], pickable=True)
     l2 = pdk.Layer("ScatterplotLayer", data=b[["lon", "lat", "name", "kind"]], get_position=["lon", "lat"], get_radius=80000,
                    get_fill_color=[245, 158, 11, 230], pickable=True, stroked=True, get_line_color=[120, 53, 15], line_width_min_pixels=1)
-    return render_deck([l1, l2], view_state=VIEW_WORLD, tooltip={"text": "{kind}: {name}"}, map_style="light", height=430)
+    return render_deck([l1, l2], view_state=VIEW_WORLD, tooltip={"text": "{kind}: {name}"}, map_style="satellite", height=430)
 
 
 t1, t2, t3, t4 = st.tabs(["Gợi ý cho một tàu", "Tàu giả định", "Cảng tương tự", "Đánh giá mô hình"])
